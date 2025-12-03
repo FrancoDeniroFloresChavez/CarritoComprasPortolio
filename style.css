@@ -1,0 +1,139 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Red Hat Text;
+}
+body {
+  background-color: hsl(13, 31%, 94%);
+}
+h1 {
+  height: 70px;
+  color: hsl(14, 86%, 42%);
+  display: flex;
+  align-items: center;
+}
+
+.container {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+}
+.carta {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 20px;
+}
+.producContainer {
+  width: 90%;
+  height: 300px;
+  display: flex;
+  flex-direction: column;
+}
+.productEncabezado {
+  width: 100%;
+  height: 70%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+.productBajo {
+  width: 50%;
+  height: 50%;
+  display: flex;
+  flex-direction: column;
+}
+
+.imagen {
+  width: 100%;
+  height: 80%;
+  border-radius: 12px;
+}
+.button {
+  width: 160px;
+  height: 40px;
+  border-radius: 25px;
+  border: none;
+  color: hsl(14, 86%, 42%);
+  background: hsl(0, 0%, 100%);
+  cursor: pointer;
+  position: absolute;
+  bottom: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+.activo {
+  color: white;
+  background: hsl(14, 86%, 42%);
+  justify-content: space-between;
+  display: flex;
+  align-items: center;
+}
+
+.category {
+  color: hsl(14, 25%, 72%);
+}
+.productos {
+  font-weight: bold;
+}
+.price {
+  font-weight: bold;
+  color: hsl(14, 86%, 42%);
+}
+h2 {
+  color: red;
+  margin-bottom: 15px;
+}
+.pago {
+  display: flex;
+  height: max-content;
+  align-items: center;
+  flex-direction: column;
+  background-color: hsl(0, 0%, 100%);
+  border-radius: 15px;
+}
+
+.confirmarProduct {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 20px;
+}
+
+.confirmar {
+  color: white;
+  background: hsl(14, 86%, 42%);
+  align-items: center;
+  border: none;
+  height: 30px;
+  border-radius: 15px;
+  width: 250px;
+}
+
+.btnDecrement {
+  color: red;
+  background-color: wheat;
+}
+.pagarProduct {
+  display: flex;
+  gap: 15px;
+  flex-direction: column;
+}
+
+.element-name {
+  font-weight: bold;
+  font-size: 14px;
+}
+.produ {
+  display: flex;
+  flex-direction: column;
+  padding-left: 25px;
+}
+.vacio {
+  width: 300px;
+}
+.counter {
+  color: hsl(14, 86%, 42%);
+}
