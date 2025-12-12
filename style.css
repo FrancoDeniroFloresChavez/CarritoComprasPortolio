@@ -403,7 +403,14 @@ h2 {
   font-weight: bold;
 }
 
-@media (max-width: 770px) {
+@media (max-width: 1980px) {
+  .producContainer {
+    height: 400px;
+
+  }
+}
+
+@media (max-width: 960px) {
   .carta {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -423,7 +430,12 @@ h2 {
 
   }
 
+
+
 }
+
+
+
 
 @media (max-width: 690px) {
   .container {
