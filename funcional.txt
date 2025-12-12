@@ -56,40 +56,110 @@ fetch("data.json")
       });
     });
   });
+function clickButton(button, element, imagen) {
+  button.addEventListener("click", () => {
+    console.log(element.contador)
+    if (button.state == false) {
+      button.state = true   // ← Faltaba ESTO 🔥🔥🔥
+      button.innerHTML = `
+        ${decrement}
+        <span class="contador">${element.contador}</span>
+        ${increment}
+      `;
+      imagen.style.outline = "1px solid red"
+      button.classList.add("activo")
 
-function cambioEstado(button, state) {
-  if (!state.activo) {
-    state.activo = true;
-    button.classList.add("activo");
-    button.innerHTML = `
+      console.log(button.state)
+
+      decrementar(button, element, imagen)
+      incrementar(button, element,)
+    }
+  })
+}
+function decrementar(button, element, imagen) {
+  const SpanCounter = document.querySelector(".contador")
+  const btnDecrement = button.querySelector(".decrement");
+  btnDecrement.addEventListener("click", (e) => {
+    e.stopPropagation()
+    if (element.contador > 1) {
+      element.contador--
+      SpanCounter.textContent = element.contador
+      console.log(element.contador)
+    } else if (element.contador === 1) {
+      button.state = false
+      imagen.style.outline = "none"
+      button.classList.remove("activo")
+      button.innerHTML = Carrito;
+      console.log(element.contador)
+
+    }
+  })
+}
+
+function incrementar(button, element,) {
+  const SpanCounter = document.querySelector(".contador")
+  const btnIncrement = button.querySelector(".increment");
+  btnIncrement.addEventListener("click", (e) => {
+    e.stopPropagation()
+    element.contador++
+    SpanCounter.textContent = element.contador
+    console.log(element.contador)
+  })
+
+
+}
+
+
+function clickButton(button, element, imagen) {
+  button.addEventListener("click", () => {
+    console.log(element.contador)
+    if (!button.state) {
+      button.state = true   // ← Faltaba ESTO 🔥🔥🔥
+      button.innerHTML = `
       ${decrement}
-      <span class="contador">${state.contador}</span>
+      <span class="contador">${element.contador}</span>
       ${increment}
     `;
-    const btnDecrement = button.querySelector(".decrement"); // solo dentro del botón
-    const btnIncrement = button.querySelector(".increment"); // solo dentro del botón
-    const contadorSpan = button.querySelector(".contador");
-
-    btnDecrement.addEventListener("click", (e) => {
-      e.stopPropagation();
-      state.contador--;
-      if (state.contador <= 0) {
-        state.activo = false;
-        state.contador = 1;
-        button.classList.remove("activo");
-        button.innerHTML = `${carrito} Add to Cart`;
-
-        return;
-      }
-            contadorSpan.textContent = state.contador;
-
-    });
+      imagen.style.outline = "1px solid red"
+      button.classList.add("activo")
+      console.log(button.state)
 
 
-    btnIncrement.addEventListener("click", (e) => {
-      e.stopPropagation();
-      state.contador++;
-      contadorSpan.textContent = state.contador;
-    });
-  }
+
+      const btnDecrement = button.querySelector(".decrement"); // solo dentro del botón
+      const btnIncrement = button.querySelector(".increment"); // solo dentro del botón
+      const spanContador = button.querySelector(".contador");
+
+
+      btnDecrement.addEventListener("click", (e) => {
+        e.stopPropagation()
+        if (element.contador > 1) {
+          element.contador--
+          spanContador.textContent = element.contador; // <---- SOLO CAMBIAS EL TEXTO
+
+
+          console.log(element.contador)
+        } else if (element.contador === 1) {
+          button.state = false
+          imagen.style.outline = "none"
+          button.classList.remove("activo")
+          button.innerHTML = Carrito;
+          console.log(element.contador)
+
+        }
+      })
+
+      btnIncrement.addEventListener("click", (e) => {
+        e.stopPropagation()
+
+        element.contador++
+        spanContador.textContent = element.contador; // <---- SOLO CAMBIAS EL TEXTO
+
+        console.log(button.innerHTML)
+
+      })
+
+
+    }
+  })
 }

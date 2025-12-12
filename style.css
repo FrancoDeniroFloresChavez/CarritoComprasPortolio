@@ -4,9 +4,11 @@
   box-sizing: border-box;
   font-family: Red Hat Text;
 }
+
 body {
   background-color: hsl(13, 31%, 94%);
 }
+
 h1 {
   height: 70px;
   color: hsl(14, 86%, 42%);
@@ -14,21 +16,28 @@ h1 {
   align-items: center;
 }
 
+main {
+  position: relative;
+}
+
 .container {
   display: grid;
   grid-template-columns: 2fr 1fr;
 }
+
 .carta {
   display: grid;
   grid-template-columns: 1fr 1fr 1fr;
   gap: 20px;
 }
+
 .producContainer {
-  width: 90%;
+  width: 80%;
   height: 300px;
   display: flex;
   flex-direction: column;
 }
+
 .productEncabezado {
   width: 100%;
   height: 70%;
@@ -37,8 +46,8 @@ h1 {
   align-items: center;
   position: relative;
 }
+
 .productBajo {
-  width: 50%;
   height: 50%;
   display: flex;
   flex-direction: column;
@@ -49,6 +58,7 @@ h1 {
   height: 80%;
   border-radius: 12px;
 }
+
 .button {
   width: 160px;
   height: 40px;
@@ -64,6 +74,7 @@ h1 {
   align-items: center;
   gap: 10px;
 }
+
 .activo {
   color: white;
   background: hsl(14, 86%, 42%);
@@ -75,21 +86,25 @@ h1 {
 .category {
   color: hsl(14, 25%, 72%);
 }
+
 .productos {
   font-weight: bold;
 }
+
 .price {
   font-weight: bold;
   color: hsl(14, 86%, 42%);
 }
+
 h2 {
-  color: red;
+  color: hsl(14, 86%, 42%);
   margin-bottom: 15px;
 }
+
 .pago {
   display: flex;
   height: max-content;
-  align-items: center;
+  width: max-content;
   flex-direction: column;
   background-color: hsl(0, 0%, 100%);
   border-radius: 15px;
@@ -98,8 +113,8 @@ h2 {
 .confirmarProduct {
   display: flex;
   flex-direction: column;
-  align-items: center;
   margin-top: 20px;
+  padding-left: 20px;
 }
 
 .confirmar {
@@ -116,8 +131,10 @@ h2 {
   color: red;
   background-color: wheat;
 }
+
 .pagarProduct {
   display: flex;
+  padding-left: 20px;
   gap: 15px;
   flex-direction: column;
 }
@@ -126,14 +143,335 @@ h2 {
   font-weight: bold;
   font-size: 14px;
 }
+
 .produ {
   display: flex;
   flex-direction: column;
   padding-left: 25px;
 }
+
 .vacio {
   width: 300px;
 }
+
 .counter {
   color: hsl(14, 86%, 42%);
+}
+
+.increment,
+.decrement {
+  padding: 1px;
+  width: 15px;
+  height: 15px;
+  border: 1.5px solid white;
+  border-radius: 20px;
+}
+
+.productoCarro {
+  display: flex;
+  padding: 0 10px;
+  flex-direction: column;
+}
+
+.element-name {
+  font-size: 12px;
+  color: black;
+  font-weight: bold;
+}
+
+.productoContador {
+  font-size: 12px;
+  color: red;
+  font-weight: bold;
+}
+
+.containerProductos,
+.productoPrice,
+.productoTotal {
+  font-size: 12px;
+
+  display: flex;
+  gap: 10px
+}
+
+.Eliminar {
+  border: 1px solid black;
+  border-radius: 30px;
+  width: 13px;
+  height: 13px;
+  padding: 2px;
+}
+
+.Modal {
+  z-index: 1;
+  border-radius: 30px;
+  background-color: rgb(255, 255, 255);
+  width: 400px;
+  transform: translate(-50%, -50%);
+
+  height: max-content;
+  display: none;
+  position: absolute;
+  top: 30%;
+  left: 50%;
+
+}
+
+.modalContainer {
+  padding: 0 24px;
+  display: flex;
+  flex-direction: column;
+
+}
+
+/* Producto Modal */
+.modalProduct {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  background: linear-gradient(to bottom, #fcf8f5, #faf6f2);
+
+  max-height: 500px;
+  gap: 2px;
+  padding: 20px;
+  border-radius: 12px;
+}
+
+.modalProductContainer {
+  display: flex;
+  background: linear-gradient(to bottom, #fcf8f5, #faf6f2);
+
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Línea de Producto */
+.productLine {
+  display: flex;
+  align-items: center;
+
+  gap: 16px;
+  width: 100%;
+  padding: 8px;
+}
+
+
+/* Imagen del Producto */
+.imageModal {
+  width: 56px;
+  height: 56px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 2px solid #f0ebe6;
+  flex-shrink: 0;
+}
+
+.titlebox {
+  display: flex;
+  gap: 5px;
+}
+
+/* Información del Producto */
+.Product {
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+  flex: 1;
+}
+
+.productBox {
+  display: flex;
+
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+
+.elementName {
+  font-size: 15px;
+  font-weight: 600;
+  color: #2c2c2c;
+  line-height: 1.4;
+}
+
+/* Caja de Título */
+.svg {
+  margin: 0 25px;
+  margin-top: 20px;
+}
+
+.TextOrder {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0 25px;
+  margin-bottom: 16px;
+}
+
+.TextOrder h3 {
+  font-size: 25px;
+  color: #000000;
+  font-weight: bold
+}
+
+.parrafo {
+  font-size: 10px;
+}
+
+.ConfirmarModal {
+  color: white;
+  background: hsl(14, 86%, 42%);
+  align-items: center;
+  border: none;
+  height: 36px;
+  border-radius: 15px;
+  width: 250px;
+  margin-top: 50px;
+}
+
+.elementContador {
+  color: red;
+  font-weight: bold;
+  font-size: 13px;
+}
+
+.elementPrice {
+  color: #d4d0cf;
+  font-weight: bold;
+  font-size: 13px;
+}
+
+.totalpricemodal {
+  color: #2c2c2c;
+  font-size: 13px;
+}
+
+.ModalProduct {
+  margin: 0 40px;
+  background-color: #fcf8f5;
+
+}
+
+.buttonContainer {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+  margin-bottom: 20px;
+}
+
+.TotalModal {
+  display: flex;
+  justify-content: space-between;
+
+}
+
+.productoTotal {
+  width: 100%;
+  display: flex;
+  padding: 0 20px;
+  justify-content: space-between;
+}
+
+.containerProductos {
+  display: flex;
+  justify-content: space-between;
+}
+
+.productoValores {
+  display: flex;
+  gap: 10px;
+}
+
+.confirText {
+  font-size: 12px;
+  margin-bottom: 10px;
+}
+
+.TotalProductos {
+  display: flex;
+  justify-content: space-between;
+  font-weight: bold;
+  margin-top: 10px;
+}
+
+.TotalModal {
+  margin-top: 10px;
+  padding: 0 20px 20px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+@media (max-width: 770px) {
+  .carta {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    /* mejora la separación */
+  }
+
+  .pago {}
+
+  .Modal {
+    width: 350px;
+
+  }
+
+  .productLine {
+    width: 90%;
+
+  }
+
+}
+
+@media (max-width: 690px) {
+  .container {
+    display: grid;
+    grid-template-columns: 1fr;
+
+  }
+
+  .pago {
+    margin: 0 auto;
+    margin-top: 20px;
+  }
+
+}
+
+
+@media (max-width: 500px) {
+  .container {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+    margin-left: 50px;
+
+    /* mejora separación vertical */
+  }
+
+
+
+  .carta {
+    grid-template-columns: 1fr;
+    /* fuerza 1 columna */
+  }
+}
+
+
+@media (max-width: 300px) {
+  .carta {
+    grid-template-columns: 1fr;
+    gap: 10px;
+
+  }
+
+  .pago {
+    width: 300px;
+  }
+
+  .confirmarProduct {
+    width: 300px;
+
+  }
 }
